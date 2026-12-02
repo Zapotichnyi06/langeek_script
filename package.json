@@ -1,15 +1,19 @@
 {
   "name": "langeek",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Export B1 Langeek vocabulary lessons to per-lesson CSV files with Puppeteer.",
+  "main": "general/scrapeToCsv.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node general/scrapeToCsv.js",
+    "test": "node --test"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
     "puppeteer": "^24.4.0"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
