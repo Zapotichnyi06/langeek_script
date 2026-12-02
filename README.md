@@ -28,6 +28,23 @@ Only unique lesson links on `langeek.co` are visited. The script closes its brow
 
 Exit codes: `0` for success/help, `1` for an export failure, and `2` for invalid command-line arguments. Errors are written to stderr. Navigation has a 30-second timeout; missing vocabulary cards are skipped after five seconds.
 
+## Use the exported CSV
+
+Each file starts with this header, in this order:
+
+| Column | Contents |
+| --- | --- |
+| `LessonName` | The lesson link's text from the B1 category page. |
+| `Word` | The vocabulary card's word or phrase. |
+| `Definition` | The card's definition text. |
+| `PartOfSpeech` | The card's part-of-speech label, or an empty field when absent. |
+
+In Excel or LibreOffice Calc, use the text/CSV import dialog and select **UTF-8**, a **comma** delimiter, and a double quote (`"`) as the text qualifier. If everything appears in one column, set the delimiter explicitly; a local spreadsheet default may expect semicolons. Treat the first row as the header.
+
+Fields can contain commas, quotes, and line breaks. Use a CSV-aware importer rather than splitting lines or commas manually. Treat imported website content as text, including values beginning with formula characters, when configuring spreadsheet columns.
+
+Lesson numbers follow the discovered link order. If a lesson is skipped, numbering can have gaps. Use `LessonName` to identify a lesson rather than assuming that a filename is a permanent lesson identifier. Choose a different `--output-dir` to keep a separate export; generated filenames in the same folder are overwritten.
+
 ## Tests
 
 ```sh
